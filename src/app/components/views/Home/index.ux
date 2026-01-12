@@ -46,7 +46,7 @@ export default {
   },
   onImageClick(url) {
     router.push({
-      uri: '/pages/Preview',
+      uri: '/app/pages/Preview',
       params: { url: encodeURIComponent(url) }
     })
   },

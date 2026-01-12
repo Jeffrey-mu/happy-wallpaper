@@ -62,13 +62,13 @@ export default {
         prompt.showToast({ message: '我的下载 (TODO)' });
         break;
       case 'privacy':
-        router.push({ uri: '/pages/Privacy' });
+        router.push({ uri: '/app/pages/Privacy' });
         break;
       case 'agreement':
-        router.push({ uri: '/pages/Agreement' });
+        router.push({ uri: '/app/pages/Agreement' });
         break;
       case 'feedback':
-        router.push({ uri: '/pages/Feedback' });
+        router.push({ uri: '/app/pages/Feedback' });
         break;
       // 版本号点击可无操作
       default:
