@@ -9,16 +9,16 @@ const colors = require('colors')
 
 const newFolderName = process.argv[2]
 
-String.prototype.firstUpperCase = function() {
-  return this.replace(/\b(\w)/g, $1 => {
+String.prototype.firstUpperCase = function () {
+  return this.replace(/\b(\w)/g, ($1) => {
     return $1.toLowerCase()
   })
 }
-const resolve = dir => {
+const resolve = (dir) => {
   return path.join(__dirname, '../..', dir)
 }
 
-const successExecPrint = msg => {
+const successExecPrint = (msg) => {
   console.log(
     colors.green(`✓ `) +
       colors.cyan(`${msg} `) +
@@ -36,22 +36,22 @@ function createNewPage(newFolderPath) {
   const newContent = pageContent.replace(mReg, rootClassName)
 
   fs.mkdirSync(newFolderPath, 0777)
-  fs.writeFile(`${newFolderPath}/index.ux`, newContent, error => {
+  fs.writeFile(`${newFolderPath}/index.ux`, newContent, (error) => {
     if (error) throw `Something went wrong: ${error}`
   })
   successExecPrint('Create New Page')
 }
 
 function saveRouter2Manifest() {
-  const manifestPath = resolve('/src/manifest.json')
+  const manifestPath = path.resolve(__dirname, '../../src/manifest.json')
   let manifestConf = fs.readFileSync(manifestPath, 'UTF-8')
   manifestConf = JSON.parse(manifestConf)
   const routerPages = manifestConf.router.pages
   routerPages[`pages/${newFolderName}`] = {
-    component: 'index'
+    component: 'index',
   }
   manifestConf = JSON.stringify(manifestConf, null, 2)
-  fs.writeFile(manifestPath, manifestConf, error => {
+  fs.writeFile(manifestPath, manifestConf, (error) => {
     if (error) throw `Something went wrong[@saveRouter2Manifest]: ${error}`
   })
   successExecPrint('Save Router Into Manifest')
@@ -64,14 +64,17 @@ function main() {
     )
   }
 
-  const folderNameReg = /^[A-Z][[A-Za-z0-9]+$/
+  const folderNameReg = /^[A-Z][A-Za-z0-9]+$/
   if (!folderNameReg.test(newFolderName)) {
     return console.warn(
       `⚠️  Please enter the standard Folder name. Eg: XyzAbcde.`.underline.red
     )
   }
 
-  const newFolderPath = path.join(__dirname, `../../src/pages/${newFolderName}`)
+  const newFolderPath = path.join(
+    __dirname,
+    `../../src/app/pages/${newFolderName}`
+  )
   const isExist = fs.existsSync(newFolderPath)
 
   if (isExist) {
